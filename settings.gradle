@@ -1,0 +1,4 @@
+rootProject.name = 'corda-trade-finance'
+include 'contracts'
+include 'workflows'
+include 'api'

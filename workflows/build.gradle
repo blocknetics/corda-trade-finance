@@ -1,0 +1,19 @@
+apply plugin: 'net.corda.plugins.cordapp'
+
+cordapp {
+    targetPlatformVersion 14
+    minimumPlatformVersion 14
+    workflow {
+        name "Trade Finance Workflows"
+        vendor "TradeFinance Corp"
+        licence "MIT"
+        versionId 1
+    }
+}
+
+dependencies {
+    cordaProvided "$corda_core_release_group:corda-core:$corda_release_version"
+    cordapp project(":contracts")
+    testImplementation "$corda_release_group:corda-node-driver:$corda_release_version"
+    testImplementation "net.corda:corda-test-utils:$corda_release_version"
+}

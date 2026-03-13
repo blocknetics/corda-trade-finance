@@ -1,0 +1,13 @@
+plugins {
+    id 'org.springframework.boot' version "$spring_boot_version"
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "com.fasterxml.jackson.module:jackson-module-kotlin"
+    implementation "$corda_core_release_group:corda-core:$corda_release_version"
+    implementation "$corda_release_group:corda-rpc:$corda_release_version"
+    implementation project(":contracts")
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+}

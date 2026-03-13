@@ -1,0 +1,53 @@
+buildscript {
+    ext {
+        corda_release_group = 'net.corda'
+        corda_core_release_group = 'net.corda'
+        corda_release_version = '4.12'
+        corda_gradle_plugins_version = '5.0.12'
+        kotlin_version = '1.9.20'
+        junit_version = '5.10.1'
+        spring_boot_version = '3.2.0'
+        slf4j_version = '2.0.9'
+    }
+
+    repositories {
+        mavenCentral()
+        maven { url 'https://download.corda.net/maven/corda-releases' }
+        maven { url 'https://download.corda.net/maven/corda-dependencies' }
+    }
+
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "net.corda.plugins:cordapp:$corda_gradle_plugins_version"
+    }
+}
+
+allprojects {
+    group 'com.tradefinance'
+    version '1.0.0'
+
+    repositories {
+        mavenCentral()
+        maven { url 'https://download.corda.net/maven/corda-releases' }
+        maven { url 'https://download.corda.net/maven/corda-dependencies' }
+        maven { url 'https://download.corda.net/maven/corda' }
+    }
+}
+
+subprojects {
+    apply plugin: 'kotlin'
+
+    kotlin {
+        jvmToolchain(17)
+    }
+
+    dependencies {
+        implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+        testImplementation "org.junit.jupiter:junit-jupiter-api:$junit_version"
+        testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:$junit_version"
+    }
+
+    tasks.test {
+        useJUnitPlatform()
+    }
+}
